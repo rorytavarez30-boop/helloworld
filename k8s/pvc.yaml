@@ -1,0 +1,17 @@
+# Task 8: PersistentVolumeClaim - MySQL asks for 1Gi; Kubernetes binds it to mysql-pv.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-pvc
+  labels:
+    app: mysql
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  selector:
+    matchLabels:
+      app: mysql

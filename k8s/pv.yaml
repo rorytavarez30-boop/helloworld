@@ -1,0 +1,17 @@
+# Task 7: PersistentVolume - 1Gi of storage on the Minikube node, used for MySQL data.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mysql-pv
+  labels:
+    type: local
+    app: mysql
+spec:
+  storageClassName: manual
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  hostPath:
+    path: /data/mysql   # /data survives Minikube restarts

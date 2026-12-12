@@ -1,0 +1,14 @@
+# Task 4: ConfigMap holding the MySQL database name, username and password.
+# Used by both the MySQL pod and the webapp pod.
+# (In production, passwords belong in a Secret; the assignment asks for a ConfigMap.)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-config
+  labels:
+    app: mysql
+data:
+  MYSQL_ROOT_PASSWORD: "rootpass123"
+  MYSQL_DATABASE: "hellodb"
+  MYSQL_USER: "hellouser"
+  MYSQL_PASSWORD: "hellopass"
